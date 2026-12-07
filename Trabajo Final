@@ -1,0 +1,33 @@
+def calcular_compromiso(duracion, clics):
+
+    if duracion > 180 and clics > 8:
+        return "Alto"
+
+    elif duracion < 60 or clics < 3:
+        return "Bajo"
+
+    else:
+        return "Medio"
+
+
+sesiones = [
+    ["C001", 250, 10],
+    ["C002", 50, 5],
+    ["C003", 120, 6],
+    ["C004", 300, 15],
+    ["C005", 40, 2]
+]
+
+print("\nINFORME DE COMPROMISO DE CLIENTES")
+print("-" * 40)
+
+for sesion in sesiones:
+
+    id_cliente = sesion[0]
+    duracion = sesion[1]
+    clics = sesion[2]
+
+    clasificacion = calcular_compromiso(duracion, clics)
+
+    print(f"Cliente: {id_cliente} - Compromiso: {clasificacion}")
+    
